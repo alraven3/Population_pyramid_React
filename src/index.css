@@ -1,0 +1,183 @@
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Libre+Franklin:wght@400;500&display=swap");
+
+body {
+  margin: 0;
+}
+
+.pyramid-app {
+  font-family: "Libre Franklin", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  background-color: #f3e5c1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 12px 40px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* The chart scales via viewBox + width:100%, so it shrinks/grows to fill
+   whatever the wrapper gives it, up to its natural 1200px size. */
+.pyramid-chart-wrapper {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.pyramid-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Used on the age-bracket labels that remain visible in compact mode,
+   to counteract the extra shrink from a much smaller viewBox scale factor. */
+.age-label-compact {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pyramid-title {
+  font-family: "Merriweather", Georgia, serif;
+  font-size: 20px;
+  font-weight: bold;
+  fill: #333;
+  text-anchor: middle;
+}
+
+.side-label {
+  text-anchor: middle;
+  font-family: "Libre Franklin", sans-serif;
+  fill: #777;
+  font-size: 16px;
+}
+
+.age-label {
+  font-size: 11px;
+  fill: #7c6363;
+  font-family: "Libre Franklin", sans-serif;
+  text-anchor: middle;
+}
+
+.axis-group line {
+  stroke: #947171;
+}
+
+.axis-group path {
+  display: none;
+}
+
+.axis-group text {
+  font-size: 13.5px;
+  font-family: "Libre Franklin", sans-serif;
+  fill: #7c6363;
+}
+
+.bar-rect {
+  transition: width 0.5s ease, x 0.5s ease;
+}
+
+#controls {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.year-buttons {
+  display: flex;
+  gap: 6px;
+  background: #e8dcb8;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.year-button {
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 15px;
+  padding: 7px 16px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #7c6363;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.year-button:hover {
+  background: #f3e5c1;
+}
+
+.year-button.active {
+  background: #a71930;
+  color: #fff;
+}
+
+.play-button {
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 15px;
+  padding: 7px 18px;
+  border: 1px solid #947171;
+  border-radius: 6px;
+  background: #30ced8;
+  color: #1e3a3d;
+  cursor: pointer;
+}
+
+.play-button:hover {
+  filter: brightness(0.95);
+}
+
+#region-select {
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 15px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #947171;
+  background: #fff;
+  color: #333;
+}
+
+.caption {
+  margin-top: 14px;
+  color: #7c6363;
+  font-size: 13px;
+  text-align: center;
+  padding: 0 12px;
+}
+
+@media (max-width: 640px) {
+  .pyramid-app {
+    padding: 18px 8px 28px;
+  }
+
+  #controls {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 380px;
+    gap: 10px;
+  }
+
+  .year-buttons {
+    justify-content: space-between;
+  }
+
+  .year-button {
+    flex: 1;
+    min-height: 44px;
+    padding: 10px 6px;
+  }
+
+  .play-button {
+    min-height: 44px;
+  }
+
+  #region-select {
+    min-height: 44px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
